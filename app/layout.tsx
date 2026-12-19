@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import PageGate from "@/app/components/PageGate";
+
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
   title: "Kennedy Ezebilo | Portfolio",
@@ -35,6 +39,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/faviconb.png?v=2" />
       </head>
       <body>
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
         <PageGate>{children}</PageGate>
       </body>
     </html>
